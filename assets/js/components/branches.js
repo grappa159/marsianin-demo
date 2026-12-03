@@ -5,8 +5,8 @@ function minutes(time) {
   return hours * 60 + mins;
 }
 
-function routeTo(address) {
-  const query = new URLSearchParams({ rtext: '~' + address });
+function routeTo(position) {
+  const query = new URLSearchParams({ mode: 'routes', rtext: '~' + position });
   return 'https://yandex.ru/maps/?' + query;
 }
 
@@ -34,7 +34,7 @@ export function initBranches(network, schedules, contacts, onChange) {
     const fullAddress = city + ', ' + address;
     const contact = contacts[id] || contacts.telegram;
     const range = `Ежедневно ${schedule.open}–${schedule.close}`;
-    const route = routeTo(fullAddress);
+    const route = routeTo(branch.position);
     const card = el('article', 'location-card');
     const cardTop = el('div', 'card-top');
     const status = el('span', 'status');

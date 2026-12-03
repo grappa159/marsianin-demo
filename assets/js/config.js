@@ -2,9 +2,9 @@ export const network = {
   city: 'Калининград',
   timeZone: 'Europe/Kaliningrad',
   branches: [
-    { id: 'p7', code: 'П7', address: 'Пролетарская, 7' },
-    { id: 'o12', code: 'О12', address: 'Октябрьская, 12' },
-    { id: 's8', code: 'С8', address: 'Советский проспект, 8' },
+    { id: 'p7', code: 'П7', address: 'Пролетарская, 7', position: '54.712222,20.512539' },
+    { id: 'o12', code: 'О12', address: 'Октябрьская, 12', position: '54.700835,20.516102' },
+    { id: 's8', code: 'С8', address: 'Советский проспект, 8', position: '54.722592,20.499977' },
   ],
 };
 
