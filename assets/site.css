@@ -25,8 +25,9 @@
   --radius: 16px;
   --header-height: 76px;
   --micro: 180ms;
-  --theme: 400ms;
+  --theme: 0ms;
 }
+:root[data-theme-ready] { --theme: 400ms; }
 :root[data-light="evening"] {
   --canvas: #e6d3bf;
   --surface: #f4e7d9;
@@ -159,11 +160,12 @@ svg { display: block; }
 .poster-addresses .current { border-bottom: 1px solid; }
 .poster-cross { top: 39px; right: 38px; width: 14px; height: 14px; background: linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat, linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat; }
 .poster-mark { width: 31px; height: 31px; bottom: 27px; right: 33px; }
-.poster-orbits, .poster-ring { position: absolute; width: 100%; height: 100%; inset: 0; }
+.poster-orbits, .orbit-motion, .poster-ring { position: absolute; width: 100%; height: 100%; inset: 0; }
 .poster-ring { z-index: 1; }
 .planet { position: absolute; width: 65%; height: auto; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
 .orbit-motion { transform-origin: 50% 50%; animation: orbit var(--orbit-duration, 60s) linear infinite paused; }
 .motion-active .orbit-motion, .motion-active .steam path { animation-play-state: running; }
+.motion-active .orbit-motion { will-change: transform; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 
 .hero-utility {

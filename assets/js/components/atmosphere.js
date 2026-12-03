@@ -41,6 +41,7 @@ export function initAtmosphere(now, themes, effects, onTick) {
 
   syncControls();
   scheduleClock();
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.themeReady = ''; }));
   clock.closest('.local-clock').hidden = false;
   document.addEventListener('visibilitychange', scheduleClock);
 
